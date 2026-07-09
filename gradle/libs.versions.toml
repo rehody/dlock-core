@@ -1,0 +1,8 @@
+[versions]
+redisson = "4.6.1"
+coroutines = "1.11.0"
+
+[libraries]
+redisson = { module = "org.redisson:redisson", version.ref = "redisson" }
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+

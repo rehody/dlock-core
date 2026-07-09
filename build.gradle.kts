@@ -1,15 +1,20 @@
 plugins {
     kotlin("jvm") version "2.4.0"
+    `java-library`
+    `maven-publish`
 }
 
 group = "io.github.rehody.dlock"
-version = "1.0-SNAPSHOT"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    implementation(libs.redisson)
+    implementation(libs.kotlinx.coroutines.core)
+
     testImplementation(kotlin("test"))
 }
 
@@ -19,4 +24,12 @@ kotlin {
 
 tasks.test {
     useJUnitPlatform()
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("mavenJava") {
+            from(components["java"])
+        }
+    }
 }
